@@ -1,0 +1,186 @@
+@base = http://127.0.0.1:3000
+@clienteToken = COLE_O_TOKEN_DO_CLIENTE
+@adminToken = COLE_O_TOKEN_DO_ADMIN
+@adminEmail = administrador@example.com
+@adminSenha = informe-a-senha-da-conta
+@idUsuario = 1
+@idCategoria = 1
+@idProduto = 1
+@idEstoque = 1
+@idEntrega = 1
+
+### Cadastro de cliente
+POST {{base}}/usuarios
+Content-Type: application/json
+
+{
+  "nome": "Cliente de teste",
+  "email": "cliente@example.com",
+  "senha": "senha-de-teste",
+  "cpf": "529.982.247-25",
+  "cep": "01001-000",
+  "rua": "Praça da Sé",
+  "bairro": "Sé",
+  "cidade": "São Paulo"
+}
+
+### Login do cliente
+POST {{base}}/login
+Content-Type: application/json
+
+{"email":"cliente@example.com","senha":"senha-de-teste"}
+
+### Login do administrador
+# Cadastre outra conta, informe seu e-mail em ADMIN_EMAIL no .env e rode node promoverAdmin.js na pasta backend.
+POST {{base}}/login
+Content-Type: application/json
+
+{"email":"{{adminEmail}}","senha":"{{adminSenha}}"}
+
+### Consulta pública de categorias
+GET {{base}}/categorias
+
+### Cadastro de categoria
+POST {{base}}/categorias
+Authorization: Bearer {{adminToken}}
+Content-Type: application/json
+
+{"nome":"Purificação","descricao":"Artigos para rituais de purificação."}
+
+### Cadastro de produto
+POST {{base}}/produtos
+Authorization: Bearer {{adminToken}}
+Content-Type: application/json
+
+{
+  "nome": "Alecrim",
+  "descricao": "Erva aromática para o altar.",
+  "preco": 12.90,
+  "imagem": "https://example.com/alecrim.jpg",
+  "modoDeUso": "Organize em um recipiente no altar.",
+  "idCategoria": {{idCategoria}}
+}
+
+### Vitrine
+GET {{base}}/produtos
+
+### Busca por nome e categoria
+GET {{base}}/produtos/buscar?nome=alecrim&categoria={{idCategoria}}
+
+### Consulta por código
+GET {{base}}/produtos/{{idProduto}}
+
+### Atualização completa do produto
+PUT {{base}}/produtos/{{idProduto}}
+Authorization: Bearer {{adminToken}}
+Content-Type: application/json
+
+{
+  "nome": "Alecrim seco",
+  "descricao": "Erva aromática para o altar.",
+  "preco": 15.90,
+  "imagem": "https://example.com/alecrim.jpg",
+  "modoDeUso": "Organize em um recipiente no altar.",
+  "idCategoria": {{idCategoria}}
+}
+
+### Atualização parcial do preço
+PATCH {{base}}/produtos/{{idProduto}}
+Authorization: Bearer {{adminToken}}
+Content-Type: application/json
+
+{"preco":14.90}
+
+### Cadastro do estoque
+POST {{base}}/estoque
+Authorization: Bearer {{adminToken}}
+Content-Type: application/json
+
+{"idProduto":{{idProduto}},"quantidade":4}
+
+### Movimentação de estoque
+PUT {{base}}/estoque/{{idEstoque}}
+Authorization: Bearer {{adminToken}}
+Content-Type: application/json
+
+{"movimento":2}
+
+### Consulta do perfil
+GET {{base}}/usuarios/perfil
+Authorization: Bearer {{clienteToken}}
+
+### Atualização completa do perfil
+PUT {{base}}/usuarios/{{idUsuario}}
+Authorization: Bearer {{clienteToken}}
+Content-Type: application/json
+
+{
+  "nome": "Cliente de teste",
+  "email": "cliente@example.com",
+  "senha": "senha-de-teste",
+  "cpf": "529.982.247-25",
+  "cep": "01001-000",
+  "rua": "Praça da Sé",
+  "bairro": "Sé",
+  "cidade": "São Paulo"
+}
+
+### Atualização parcial do perfil
+PATCH {{base}}/usuarios/{{idUsuario}}
+Authorization: Bearer {{clienteToken}}
+Content-Type: application/json
+
+{"nome":"Cliente de teste atualizado"}
+
+### Cotação de frete
+GET {{base}}/pedidos/frete
+Authorization: Bearer {{clienteToken}}
+
+### Checkout com pagamento simulado
+POST {{base}}/pedidos
+Authorization: Bearer {{clienteToken}}
+Content-Type: application/json
+
+{"itens":[{"idProduto":{{idProduto}},"quantidade":2}],"pagamento":"SIMULADO"}
+
+### Pedido acima do estoque (409)
+POST {{base}}/pedidos
+Authorization: Bearer {{clienteToken}}
+Content-Type: application/json
+
+{"itens":[{"idProduto":{{idProduto}},"quantidade":999}],"pagamento":"SIMULADO"}
+
+### Histórico do cliente
+GET {{base}}/pedidos/meus-pedidos
+Authorization: Bearer {{clienteToken}}
+
+### Pedidos para administração
+GET {{base}}/pedidos
+Authorization: Bearer {{adminToken}}
+
+### Atualização de entrega
+PATCH {{base}}/entregas/{{idEntrega}}
+Authorization: Bearer {{adminToken}}
+Content-Type: application/json
+
+{"status":"EM_TRANSITO"}
+
+### Faturamento mensal
+GET {{base}}/relatorios/vendas
+Authorization: Bearer {{adminToken}}
+
+### Relatório de estoque
+GET {{base}}/relatorios/estoque
+Authorization: Bearer {{adminToken}}
+
+### Relatório sem login (401)
+GET {{base}}/relatorios/estoque
+
+### Relatório com token de cliente (403)
+GET {{base}}/relatorios/estoque
+Authorization: Bearer {{clienteToken}}
+
+### Apagar produto
+# Use um produto sem pedidos vinculados.
+DELETE {{base}}/produtos/{{idProduto}}
+Authorization: Bearer {{adminToken}}
