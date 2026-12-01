@@ -1,12 +1,11 @@
 const express = require('express')
 const app = express()
 const cors = require('cors')
-const path = require('node:path')
+const conn = require('./db/conn')
 
 const PORT = Number(process.env.PORT || 3000)
-const hostname = '127.0.0.1'
+const hostname = 'localhost'
 
-const conn = require('./db/conn')
 require('./models/rel')
 const usuarioController = require('./controller/usuario.controller')
 const produtoController = require('./controller/produto.controller')
@@ -22,7 +21,6 @@ const authMiddleware = require('./middleware/auth.middleware.js')
 app.use(express.urlencoded({ extended: true }))
 app.use(express.json())
 app.use(cors())
-app.use(express.static(path.resolve(__dirname, '../frontend')))
 
 //----------- Rotas públicas -------------
 app.post('/login', authController.login)
@@ -31,6 +29,9 @@ app.get('/produtos', produtoController.listar)
 app.get('/produtos/buscar', produtoController.listar)
 app.get('/produtos/:id', produtoController.consultar)
 app.get('/categorias', categoriaController.listar)
+app.get('/', (req, res) => {
+    res.status(200).json({ message: 'API Tríplice da Meia-Noite rodando!' })
+})
 
 //----------- Rotas privadas -------------
 app.use(authMiddleware)

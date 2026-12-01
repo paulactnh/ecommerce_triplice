@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="../css/style.css">
+    <script src="../js/produto_atualizar.js" defer></script>
+    <title>Atualizar Produto - Tríplice da Meia-Noite</title>
+</head>
+<body hidden>
+    <header>
+        <nav><a href="../index.html">Home</a></nav>
+        <br><hr><br>
+    </header>
+    <main>
+        <h1>Atualizar Produto</h1>
+        <nav><a href="categoria_listar.html">Consultar códigos das categorias</a></nav><form>
+            <label for="codigo">Código do produto</label><br>
+            <input type="number" id="codigo" name="codigo" min="1" step="1" required><br><br><label for="nome">Nome</label><br>
+            <input type="text" id="nome" name="nome" required><br><br>
+
+            <label for="descricao">Descrição</label><br>
+            <input type="text" id="descricao" name="descricao" required><br><br>
+
+            <label for="preco">Preço (R$)</label><br>
+            <input type="number" id="preco" name="preco" min="0.01" step="0.01" required><br><br>
+
+            <label for="imagem">URL da imagem</label><br>
+            <input type="url" id="imagem" name="imagem" required><br><br>
+
+            <label for="modoDeUso">Modo de uso</label><br>
+            <input type="text" id="modoDeUso" name="modoDeUso" required><br><br>
+
+            <label for="idCategoria">Código da categoria</label><br>
+            <input type="number" id="idCategoria" name="idCategoria" min="1" step="1" required><br><br>
+
+            <button id="btn_salvar">Salvar</button>
+        </form>
+        <div id="resposta" class="resposta" role="status"></div>
+    </main>
+</body>
+</html>

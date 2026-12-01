@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="./css/style.css">
+    <script src="./js/index.js" defer></script>
+    <title>Tríplice da Meia-Noite</title>
+</head>
+<body>
+    <header class="menu_principal">
+        <nav>
+            <a href="./index.html">Home</a>&emsp;&emsp;
+
+            <span class="titulo_menu">Autenticação</span>&emsp;
+            <span id="verificar_log"></span>
+            <br><br><hr><br>
+
+            <span class="titulo_menu">Usuário</span>&emsp;
+            <a href="./html/usuario_cadastrar.html">Cadastrar</a>&emsp;
+            <span id="menu_usuario" hidden>
+                <a href="./html/usuario_consultar.html">Consultar Perfil</a>&emsp;
+                <a href="./html/usuario_atualizar.html">Atualizar</a>&emsp;
+                <a href="./html/usuario_atualizarParcial.html">Atualizar Parcialmente</a>&emsp;
+                <a href="./html/pedido_listar.html">Meus Pedidos</a>&emsp;
+            </span>
+            <br><br><hr><br>
+
+            <span class="titulo_menu">Loja</span>&emsp;
+            <a href="./index.html#vitrine">Listar Produtos</a>&emsp;
+            <a href="./html/produto_consultar.html">Consultar por Código</a>&emsp;
+            <a href="./html/categoria_listar.html">Listar Categorias</a>&emsp;
+            <a href="./html/carrinho.html">Carrinho</a>&emsp;
+            <br><br><hr><br>
+
+            <div id="menu_admin" hidden>
+                <span class="titulo_menu">Administração</span>&emsp;
+                <a href="./html/pedido_movimentacao.html">Movimentação de Vendas</a>&emsp;
+                <a href="./html/produto_cadastrar.html">Cadastro de Produtos</a>&emsp;
+                <a href="./html/administracao.html">Abrir Painel</a>&emsp;
+                <br><br><hr><br>
+            </div>
+        </nav>
+    </header>
+    <main>
+        <h1>Tríplice da Meia-Noite</h1>
+        <br><br>
+        <section id="vitrine" class="destaque">
+            <h2>Artigos de bruxaria e ocultismo</h2>
+            <p>Explore ervas, cristais, livros e utensílios ritualísticos.</p>
+        </section>
+        <form>
+            <label for="nome">Buscar por nome</label><br>
+            <input type="search" id="nome" name="nome"><br><br>
+
+            <label for="categoria">Categoria</label><br>
+            <select id="categoria" name="categoria">
+                <option value="">Todas</option>
+            </select><br><br>
+
+            <button id="btn_buscar">Buscar</button>
+        </form>
+        <div id="produtos" class="cards"></div>
+        <div id="resposta" class="resposta" role="status"></div>
+    </main>
+</body>
+</html>

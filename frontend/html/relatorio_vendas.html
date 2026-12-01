@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="../css/style.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.5.1/dist/chart.umd.min.js" defer></script>
+    <script src="../js/relatorio_vendas.js" defer></script>
+    <title>Faturamento Mensal - Tríplice da Meia-Noite</title>
+</head>
+<body hidden>
+    <header>
+        <nav><a href="../index.html">Home</a></nav>
+        <br><hr><br>
+    </header>
+    <main>
+        <h1>Faturamento Mensal</h1>
+        <form><br>
+            <button id="btn_consultar">Consultar</button>
+        </form>
+        <br>
+        <div class="grafico"><canvas id="grafico" aria-label="Faturamento mensal" role="img"></canvas></div>
+        <div id="resposta" class="resposta" role="status"></div>
+    </main>
+</body>
+</html>

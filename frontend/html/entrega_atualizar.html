@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="../css/style.css">
+    <script src="../js/entrega_atualizar.js" defer></script>
+    <title>Atualizar Entrega - Tríplice da Meia-Noite</title>
+</head>
+<body hidden>
+    <header>
+        <nav><a href="../index.html">Home</a></nav>
+        <br><hr><br>
+    </header>
+    <main>
+        <h1>Atualizar Entrega</h1>
+        <nav><a href="pedido_movimentacao.html">Consultar códigos das entregas</a></nav><form>
+            <label for="codigo">Código da entrega</label><br>
+            <input type="number" id="codigo" name="codigo" min="1" step="1" required><br><br><label for="status">Status</label><br>
+            <select id="status" name="status" required><option value="AGUARDANDO_ENVIO">Aguardando envio</option><option value="EM_TRANSITO">Em trânsito</option><option value="ENTREGUE">Entregue</option></select><br><br>
+
+            <button id="btn_atualizar">Salvar</button>
+        </form>
+        <div id="resposta" class="resposta" role="status"></div>
+    </main>
+</body>
+</html>

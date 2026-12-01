@@ -14,7 +14,7 @@ const Categoria = db.define('categoria', {
         validate: { notEmpty: true }
     },
     descricao: {
-        type: DataTypes.STRING,
+        type: DataTypes.TEXT,
         allowNull: false,
         validate: { notEmpty: true }
     }

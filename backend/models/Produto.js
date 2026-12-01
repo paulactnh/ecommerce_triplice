@@ -13,7 +13,7 @@ const Produto = db.define('Produto', {
         validate: { notEmpty: true }
     },
     descricao: {
-        type: DataTypes.STRING,
+        type: DataTypes.TEXT,
         allowNull: false,
         validate: { notEmpty: true }
     },
@@ -28,7 +28,7 @@ const Produto = db.define('Produto', {
         validate: { notEmpty: true }
     },
     modoDeUso: {
-        type: DataTypes.STRING,
+        type: DataTypes.TEXT,
         allowNull: false,
         validate: { notEmpty: true }
     },

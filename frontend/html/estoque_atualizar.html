@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="../css/style.css">
+    <script src="../js/estoque_atualizar.js" defer></script>
+    <title>Movimentar Estoque - Tríplice da Meia-Noite</title>
+</head>
+<body hidden>
+    <header>
+        <nav><a href="../index.html">Home</a></nav>
+        <br><hr><br>
+    </header>
+    <main>
+        <h1>Movimentar Estoque</h1>
+        <nav><a href="relatorio_estoque.html">Consultar códigos do estoque</a></nav><form>
+            <label for="codigo">Código do estoque</label><br>
+            <input type="number" id="codigo" name="codigo" min="1" step="1" required><br><br><label for="movimento">Movimentação (positiva para entrada, negativa para saída)</label><br>
+            <input type="number" id="movimento" name="movimento" step="1" required><br><br>
+
+            <button id="btn_atualizar">Salvar</button>
+        </form>
+        <div id="resposta" class="resposta" role="status"></div>
+    </main>
+</body>
+</html>

@@ -1,0 +1,249 @@
+:root {
+    color-scheme: dark;
+    --fundo: #17131b;
+    --painel: #241b2b;
+    --painel-claro: #302338;
+    --linha: #65536b;
+    --texto: #f3ebee;
+    --suave: #cfc1d0;
+    --dourado: #e5c58b;
+    --cor-grafico: #674373;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+[hidden] {
+    display: none !important;
+}
+
+body {
+    margin: 0;
+    background: var(--fundo);
+    color: var(--texto);
+    font-family: 'Segoe UI', sans-serif;
+    line-height: 1.5;
+}
+
+header {
+    position: sticky;
+    top: 0;
+    z-index: 1;
+    background: var(--painel);
+}
+
+.menu_principal {
+    max-height: 45vh;
+    overflow-y: auto;
+}
+
+#vitrine {
+    scroll-margin-top: 45vh;
+}
+
+nav {
+    padding: 10px 8px;
+    text-align: center;
+}
+
+a {
+    color: var(--dourado);
+    text-underline-offset: 3px;
+}
+
+a:hover {
+    color: var(--texto);
+}
+
+nav a {
+    display: inline-block;
+    padding: 6px 12px;
+    border-radius: 6px;
+    text-decoration: none;
+}
+
+nav a:hover {
+    background: var(--painel-claro);
+}
+
+hr {
+    margin: 0;
+    border: 0;
+    border-top: 1px solid var(--linha);
+}
+
+main {
+    width: min(1060px, calc(100% - 32px));
+    margin: 24px auto 36px;
+    text-align: center;
+}
+
+h1, h2 {
+    margin: 0;
+    color: var(--dourado);
+    font-family: Georgia, serif;
+    font-weight: normal;
+    line-height: 1.2;
+}
+
+h1 {
+    margin-bottom: 16px;
+    font-size: clamp(2rem, 6vw, 3rem);
+}
+
+h2 {
+    font-size: 1.5rem;
+}
+
+.titulo_menu {
+    color: var(--suave);
+    font-weight: 600;
+}
+
+main form {
+    margin: 20px auto;
+}
+
+label {
+    font-weight: 600;
+}
+
+input, select, button {
+    width: 300px;
+    max-width: 100%;
+    min-height: 42px;
+    padding: 8px 12px;
+    border: 1px solid var(--linha);
+    border-radius: 6px;
+    background: var(--painel);
+    color: var(--texto);
+    font: inherit;
+}
+
+button {
+    border-color: var(--dourado);
+    background: var(--dourado);
+    color: var(--fundo);
+    font-weight: 600;
+    cursor: pointer;
+}
+
+button:hover:not(:disabled) {
+    background: #f2d9a7;
+}
+
+button:disabled {
+    opacity: 0.6;
+    cursor: default;
+}
+
+:focus-visible {
+    outline: 2px solid var(--dourado);
+    outline-offset: 3px;
+}
+
+.destaque, .card {
+    padding: 16px;
+    border: 1px solid var(--linha);
+    border-radius: 10px;
+    background: var(--painel);
+    overflow-wrap: anywhere;
+}
+
+.destaque {
+    padding: 24px 16px;
+}
+
+.destaque::before {
+    display: block;
+    width: 20px;
+    height: 20px;
+    margin: 0 auto 14px;
+    border-radius: 50%;
+    box-shadow: -5px 3px 0 0 var(--dourado);
+    content: '';
+}
+
+.destaque p, .card p {
+    margin: 8px 0;
+    color: var(--suave);
+}
+
+.cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr));
+    gap: 16px;
+    margin-top: 20px;
+}
+
+.card {
+    width: min(100%, 390px);
+    margin: 0 auto;
+}
+
+.card img {
+    display: block;
+    width: 100%;
+    height: 175px;
+    margin-bottom: 12px;
+    border-radius: 6px;
+    object-fit: cover;
+}
+
+.resposta {
+    margin-top: 15px;
+    color: var(--texto);
+    font-weight: 600;
+}
+
+.tabela {
+    overflow-x: auto;
+}
+
+table {
+    margin: 20px auto;
+    border-collapse: collapse;
+    background: var(--painel);
+}
+
+th, td {
+    padding: 10px;
+    border: 1px solid var(--linha);
+}
+
+th {
+    background: var(--painel-claro);
+    color: var(--dourado);
+}
+
+.tabela button {
+    width: auto;
+}
+
+.tabela input {
+    width: 88px;
+}
+
+.grafico {
+    max-width: 780px;
+    margin: 0 auto;
+    padding: 12px;
+    border: 1px solid var(--linha);
+    border-radius: 10px;
+    background: #f4ebf3;
+}
+
+#total, #frete {
+    margin: 12px 0;
+}
+
+@media (max-width: 560px) {
+    nav {
+        padding: 6px 4px;
+    }
+
+    nav a {
+        padding: 6px 8px;
+    }
+}
