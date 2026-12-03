@@ -3,7 +3,7 @@ const db = require('../db/conn')
 
 const Usuario = db.define('Usuario', {
     codUsuario: {
-        type: DataTypes.INTEGER.UNSIGNED,
+        type: DataTypes.INTEGER,
         primaryKey: true,
         autoIncrement: true
     },

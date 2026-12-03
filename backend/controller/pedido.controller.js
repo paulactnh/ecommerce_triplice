@@ -6,8 +6,27 @@ const ItemPedido = require('../models/ItemPedido')
 const Entrega = require('../models/Entrega')
 const Usuario = require('../models/Usuario')
 
-const incluir = [Entrega, { model: ItemPedido, include: [{ model: Produto, attributes: ['nome'] }] }]
-const freteEmCentavos = 1990
+const incluir = [
+    { model: Entrega, as: 'entregaPedido' },
+    {
+        model: ItemPedido,
+        as: 'itemPedidoPedido',
+        include: [{
+            model: Produto,
+            as: 'produtoItemPedido',
+            attributes: ['nome']
+        }]
+    }
+]
+const calcularFrete = cep => {
+    const cepNumerico = String(cep).replace(/\D/g, '')
+    if (!/^\d{8}$/.test(cepNumerico)) return null
+    const prefixo = Number(cepNumerico.charAt(0))
+    if ([0, 1].includes(prefixo)) return 1590
+    if ([2, 3, 8].includes(prefixo)) return 1990
+    if ([4, 5, 9].includes(prefixo)) return 2490
+    return 2990
+}
 
 const cadastrar = async (req, res) => {
     const valores = req.body || {}
@@ -27,6 +46,11 @@ const cadastrar = async (req, res) => {
     }
 
     try {
+        const usuario = await Usuario.findByPk(req.usuario.codUsuario, { attributes: ['cep'] })
+        const freteEmCentavos = usuario && calcularFrete(usuario.cep)
+        if (!usuario) return res.status(404).json({ message: 'Usuário não encontrado.' })
+        if (freteEmCentavos === null) return res.status(400).json({ message: 'CEP inválido.' })
+
         const novoPedido = await db.transaction(async transaction => {
             let total = freteEmCentavos
             const linhas = []
@@ -83,7 +107,9 @@ const frete = async (req, res) => {
             return res.status(404).json({ message: 'Usuário não encontrado.' })
         }
         const cep = usuario.cep
-        return res.status(200).json({ cep, valor: freteEmCentavos / 100 })
+        const valor = calcularFrete(cep)
+        if (valor === null) return res.status(400).json({ message: 'CEP inválido.' })
+        return res.status(200).json({ cep, valor: valor / 100, estimativa: true })
     } catch (err) {
         console.error('Erro ao consultar frete!', err)
         return res.status(500).json({ message: 'Erro ao consultar frete!' })

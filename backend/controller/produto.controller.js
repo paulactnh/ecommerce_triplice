@@ -4,7 +4,10 @@ const Estoque = require('../models/Estoque')
 const { Op } = require('sequelize')
 
 const campos = ['nome', 'descricao', 'preco', 'imagem', 'modoDeUso', 'idCategoria']
-const include = [{ model: Categoria, as: 'Categoria' }, Estoque]
+const include = [
+    { model: Categoria, as: 'categoriaProduto' },
+    { model: Estoque, as: 'estoqueProduto' }
+]
 
 const cadastrar = async (req, res) => {
     const valores = req.body || {}

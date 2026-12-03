@@ -18,12 +18,16 @@ const vendas = async (req, res) => {
 
 const estoque = async (req, res) => {
     try {
-        const produtos = await Produto.findAll({ attributes: ['nome'], include: Estoque, order: [['nome', 'ASC']] })
+        const produtos = await Produto.findAll({
+            attributes: ['nome'],
+            include: [{ model: Estoque, as: 'estoqueProduto' }],
+            order: [['nome', 'ASC']]
+        })
         const resultado = []
         produtos.forEach(produto => {
             resultado.push({
                 nome: produto.nome,
-                quantidade: produto.Estoque?.quantidade || 0
+                quantidade: produto.estoqueProduto?.quantidade || 0
             })
         })
         return res.status(200).json(resultado)
