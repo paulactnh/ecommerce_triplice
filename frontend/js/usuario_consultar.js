@@ -9,21 +9,14 @@ if (acessoPermitido) {
 
 const resposta = document.getElementById('resposta')
 
-const btn = document.getElementById('btn_consultar')
-
-btn.form.addEventListener('submit', (e) => {
-    e.preventDefault()
-    if (!acessoPermitido) return
-    btn.disabled = true
-
+if (acessoPermitido) {
     fetch('http://localhost:3000/usuarios/perfil', {
         headers: { Authorization: 'Bearer ' + token }
     }).then(lerResposta)
         .then(dados => criarTabela(['Nome', 'E-mail', 'CPF', 'CEP', 'Rua', 'Bairro', 'Cidade'],
             [[dados.nome, dados.email, dados.cpf, dados.cep, dados.rua, dados.bairro, dados.cidade]], resposta))
         .catch(erro => { resposta.textContent = erro instanceof TypeError ? 'Erro ao conectar com o servidor.' : erro.message })
-        .finally(() => { btn.disabled = false })
-})
+}
 
 function criarTabela(colunas, linhas, destino) {
     destino.replaceChildren()

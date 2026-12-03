@@ -5,63 +5,70 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="stylesheet" href="./css/style.css">
     <script src="./js/index.js" defer></script>
-    <title>Tríplice da Meia-Noite</title>
+    <title>Tr&iacute;plice da Meia-Noite</title>
 </head>
 <body>
     <header class="menu_principal">
-        <nav>
-            <a href="./index.html">Home</a>&emsp;&emsp;
-
-            <span class="titulo_menu">Autenticação</span>&emsp;
-            <span id="verificar_log"></span>
-            <br><br><hr><br>
-
-            <span class="titulo_menu">Usuário</span>&emsp;
-            <a href="./html/usuario_cadastrar.html">Cadastrar</a>&emsp;
-            <span id="menu_usuario" hidden>
-                <a href="./html/usuario_consultar.html">Consultar Perfil</a>&emsp;
-                <a href="./html/usuario_atualizar.html">Atualizar</a>&emsp;
-                <a href="./html/usuario_atualizarParcial.html">Atualizar Parcialmente</a>&emsp;
-                <a href="./html/pedido_listar.html">Meus Pedidos</a>&emsp;
-            </span>
-            <br><br><hr><br>
-
-            <span class="titulo_menu">Loja</span>&emsp;
-            <a href="./index.html#vitrine">Listar Produtos</a>&emsp;
-            <a href="./html/produto_consultar.html">Consultar por Código</a>&emsp;
-            <a href="./html/categoria_listar.html">Listar Categorias</a>&emsp;
-            <a href="./html/carrinho.html">Carrinho</a>&emsp;
-            <br><br><hr><br>
-
-            <div id="menu_admin" hidden>
-                <span class="titulo_menu">Administração</span>&emsp;
-                <a href="./html/pedido_movimentacao.html">Movimentação de Vendas</a>&emsp;
-                <a href="./html/produto_cadastrar.html">Cadastro de Produtos</a>&emsp;
-                <a href="./html/administracao.html">Abrir Painel</a>&emsp;
-                <br><br><hr><br>
-            </div>
+        <nav class="barra_loja" aria-label="Navega&ccedil;&atilde;o principal">
+            <a class="marca" href="./index.html"><span class="marca_selo" aria-hidden="true">&#10022;</span> Tr&iacute;plice da Meia-Noite</a>
+            <a href="./html/produtos.html">Loja</a>
+            <a class="icone_link" href="./html/carrinho.html" aria-label="Carrinho de compras" title="Carrinho de compras">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h2l2.2 11.1a2 2 0 0 0 2 1.6h8.6a2 2 0 0 0 1.9-1.4L22 8H6"/><circle cx="10" cy="20" r="1"/><circle cx="18" cy="20" r="1"/></svg>
+                <span class="sr-only">Carrinho</span>
+            </a>
+            <span id="verificar_log" class="acoes_conta"></span>
+            <details id="menu_usuario" class="menu_dropdown" hidden>
+                <summary>Minha conta</summary>
+                <div class="menu_opcoes"><a href="./html/usuario_consultar.html">Perfil e pedidos</a></div>
+            </details>
+            <details id="menu_admin" class="menu_dropdown" hidden>
+                <summary>Painel administrativo</summary>
+                <div class="menu_opcoes"><a href="./html/administracao.html">Abrir painel</a></div>
+            </details>
         </nav>
     </header>
-    <main>
-        <h1>Tríplice da Meia-Noite</h1>
-        <br><br>
-        <section id="vitrine" class="destaque">
-            <h2>Artigos de bruxaria e ocultismo</h2>
-            <p>Explore ervas, cristais, livros e utensílios ritualísticos.</p>
+    <main class="pagina_loja">
+        <section class="hero" id="vitrine">
+            <img class="hero_imagem" src="./images/altar-cristais.jpg" alt="" aria-hidden="true">
+            <span class="hero_overlay" aria-hidden="true"></span>
+            <p class="sobretitulo">OBJETOS PARA SEUS RITUAIS E RITUAIS PARA SUA ROTINA</p>
+            <div class="titulo_hero">
+                <svg class="hero_sigilo" viewBox="0 0 100 100" aria-hidden="true">
+                    <circle cx="50" cy="50" r="46"/>
+                    <path d="M50 9 74 84 13 37h74L26 84 50 9Z"/>
+                </svg>
+                <h1>Encontre o seu <em>encanto</em></h1>
+            </div>
+            <p>Pedras, saberes e pequenos mist&eacute;rios para acompanhar seu caminho.</p>
+            <a class="botao_link" href="./html/produtos.html">Explorar a loja <span aria-hidden="true">&#8594;</span></a>
         </section>
-        <form>
-            <label for="nome">Buscar por nome</label><br>
-            <input type="search" id="nome" name="nome"><br><br>
-
-            <label for="categoria">Categoria</label><br>
-            <select id="categoria" name="categoria">
-                <option value="">Todas</option>
-            </select><br><br>
-
-            <button id="btn_buscar">Buscar</button>
-        </form>
-        <div id="produtos" class="cards"></div>
+        <section class="resumo_loja" aria-label="Resumo da loja">
+            <p class="sobretitulo">UM PEQUENO UNIVERSO M&Aacute;GICO</p>
+            <h2>Encontre algo que fale com voc&ecirc;</h2>
+            <p id="resumo_catalogo">Cristais, tarot, livros, ervas e objetos para criar seu pr&oacute;prio ritual.</p>
+            <a class="link_destaque" href="./html/produtos.html">Ver todos os produtos <span aria-hidden="true">&#8594;</span></a>
+        </section>
+        <section class="faixa_mistica">
+            <div class="faixa_conteudo">
+                <p class="sobretitulo">A MAGIA EST&Aacute; NOS DETALHES</p>
+                <h2>Pequenos objetos.<br>Grandes significados.</h2>
+                <a class="botao_link" href="#colecoes">Descobrir cole&ccedil;&otilde;es</a>
+            </div>
+            <img src="./images/candle-cristal.jpg" alt="" aria-hidden="true" loading="lazy">
+        </section>
+        <section class="secao_colecoes" id="colecoes" aria-labelledby="titulo_colecoes">
+            <p class="sobretitulo">ENCONTRE SEU CAMINHO</p>
+            <h2 id="titulo_colecoes">Explore por cole&ccedil;&atilde;o</h2>
+            <div class="cards colecoes" id="lista_colecoes"></div>
+            <a class="link_destaque" href="./html/produtos.html">Abrir cat&aacute;logo completo <span aria-hidden="true">&#8594;</span></a>
+        </section>
         <div id="resposta" class="resposta" role="status"></div>
     </main>
+    <footer class="rodape_loja">
+        <a class="marca" href="./index.html">Tríplice da Meia-Noite</a>
+        <span>Peças escolhidas para acompanhar os seus momentos.</span>
+        <a href="./html/produtos.html">Explorar a loja</a>
+        <a href="./html/login.html">Conta e pedidos</a>
+    </footer>
 </body>
 </html>

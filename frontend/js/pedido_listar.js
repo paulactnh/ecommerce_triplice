@@ -9,13 +9,9 @@ if (acessoPermitido) {
 
 const resposta = document.getElementById('resposta')
 
-const btn = document.getElementById('btn_listar')
+if (acessoPermitido) listarPedidos()
 
-btn.form.addEventListener('submit', (e) => {
-    e.preventDefault()
-    if (!acessoPermitido) return
-    btn.disabled = true
-
+function listarPedidos() {
     fetch('http://localhost:3000/pedidos/meus-pedidos', {
         headers: { Authorization: 'Bearer ' + token }
     }).then(lerResposta)
@@ -24,17 +20,16 @@ btn.form.addEventListener('submit', (e) => {
             dados.map(pedido => [
                 pedido.codPedido,
                 new Date(pedido.data).toLocaleDateString('pt-BR'),
-                (pedido.ItemPedidos || []).map(item => item.quantidade + ' × ' + (item.Produto?.nome || item.idProduto) + ' (' + moeda(item.precoUnit) + ')').join(', '),
+                (pedido.itemPedidoPedido || []).map(item => item.quantidade + ' × ' + (item.produtoItemPedido?.nome || item.idProduto) + ' (' + moeda(item.precoUnit) + ')').join(', '),
                 moeda(pedido.valorTotal),
                 pedido.status,
-                pedido.Entrega?.codEntrega,
-                statusEntrega(pedido.Entrega?.status)
+                pedido.entregaPedido?.codEntrega,
+                statusEntrega(pedido.entregaPedido?.status)
             ]),
             resposta
         ))
         .catch(erro => { resposta.textContent = erro instanceof TypeError ? 'Erro ao conectar com o servidor.' : erro.message })
-        .finally(() => { btn.disabled = false })
-})
+}
 
 function criarTabela(colunas, linhas, destino) {
     destino.replaceChildren()

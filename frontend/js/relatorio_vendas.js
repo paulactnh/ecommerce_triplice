@@ -9,13 +9,11 @@ if (acessoPermitido) {
 
 const resposta = document.getElementById('resposta')
 
-const btn = document.getElementById('btn_consultar')
 let grafico
 
-btn.form.addEventListener('submit', async (e) => {
-    e.preventDefault()
-    if (!acessoPermitido) return
-    btn.disabled = true
+if (acessoPermitido) consultarRelatorio()
+
+async function consultarRelatorio() {
     try {
         const dados = await fetch('http://localhost:3000/relatorios/vendas', {
             headers: { Authorization: 'Bearer ' + token }
@@ -34,17 +32,30 @@ btn.form.addEventListener('submit', async (e) => {
                 datasets: [{
                     label: 'Faturamento (R$)',
                     data: dados.map(item => Number(item.total)),
-                    backgroundColor: getComputedStyle(document.documentElement).getPropertyValue('--cor-grafico').trim()
+                    backgroundColor: 'rgba(195, 142, 153, .78)',
+                    borderColor: '#dfb969',
+                    borderWidth: 1,
+                    borderRadius: 8,
+                    maxBarThickness: 56
                 }]
             },
-            options: { scales: { y: { beginAtZero: true } } }
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: { labels: { color: '#fff0dc', usePointStyle: true, padding: 20 } },
+                    tooltip: { backgroundColor: '#211923', borderColor: '#dfb969', borderWidth: 1, titleColor: '#fff0dc', bodyColor: '#f5e9e4', padding: 12, cornerRadius: 8 }
+                },
+                scales: {
+                    x: { ticks: { color: '#ddc8d3' }, grid: { display: false }, border: { color: '#805c73' } },
+                    y: { beginAtZero: true, ticks: { color: '#ddc8d3', callback: valor => 'R$ ' + valor }, grid: { color: '#a77f9126' }, border: { display: false } }
+                }
+            }
         })
     } catch (erro) {
         resposta.textContent = erro instanceof TypeError ? 'Erro ao conectar com o servidor.' : erro.message
-    } finally {
-        btn.disabled = false
     }
-})
+}
 
 function criarTabela(colunas, linhas, destino) {
     destino.replaceChildren()

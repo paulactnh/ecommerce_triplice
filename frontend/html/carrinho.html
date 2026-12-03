@@ -5,21 +5,63 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="stylesheet" href="../css/style.css">
     <script src="../js/carrinho.js" defer></script>
-    <title>Carrinho de Compras - Tríplice da Meia-Noite</title>
+    <title>Carrinho de Compras - Tr&iacute;plice da Meia-Noite</title>
 </head>
 <body>
     <header>
         <nav><a href="../index.html">Home</a></nav>
         <br><hr><br>
     </header>
-    <main>
-        <h1>Carrinho de Compras</h1>
-        <div id="itens"></div>
-        <p id="total"></p>
-        <p id="frete"></p>
-        <button id="btn_finalizar" hidden>Confirmar pagamento simulado</button>
-        <p id="acessar" hidden><a href="./login.html">Entrar para comprar</a></p>
-        <div id="resposta" class="resposta" role="status"></div>
+    <main class="pagina_carrinho">
+        <p class="sobretitulo">SUA ESCOLHA, SEU RITUAL</p>
+        <h1>Sua sacola</h1>
+        <div class="layout_carrinho">
+            <section class="lista_carrinho" aria-labelledby="titulo_itens">
+                <h2 id="titulo_itens">Seus itens</h2>
+                <div id="itens" class="tabela"></div>
+            </section>
+            <aside id="checkout" class="coluna_finalizacao" hidden>
+                <section class="resumo_pedido" aria-labelledby="titulo_resumo">
+                    <p class="sobretitulo">FECHAMENTO</p>
+                    <h2 id="titulo_resumo">Resumo do pedido</h2>
+                    <div class="linha_resumo"><span>Subtotal</span><strong id="subtotal"></strong></div>
+                    <div class="linha_resumo" id="linha_frete" hidden><span>Frete estimado</span><strong id="valor_frete"></strong></div>
+                    <section class="detalhes_frete" aria-label="Detalhes do frete">
+                        <div class="frete_selo" aria-hidden="true">✦</div>
+                        <div class="frete_conteudo">
+                            <strong>Entrega</strong>
+                            <span id="frete_destino">Informe o CEP no endereço para calcular.</span>
+                            <small id="frete" role="status"></small>
+                        </div>
+                    </section>
+                    <div class="linha_resumo total_pedido"><span>Total</span><strong id="total"></strong></div>
+                </section>
+                <section id="endereco_entrega" class="endereco_entrega" hidden>
+                    <p class="sobretitulo">DESTINO</p>
+                    <h2>Endere&ccedil;o de entrega</h2>
+                    <p>Confira ou altere o endere&ccedil;o do seu cadastro antes de concluir.</p>
+                    <form id="form_endereco">
+                        <label for="cep_entrega">CEP</label>
+                        <input type="text" id="cep_entrega" name="cep" inputmode="numeric" autocomplete="postal-code" pattern="[0-9]{5}-?[0-9]{3}" maxlength="9" required>
+                        <label for="rua_entrega">Rua</label>
+                        <input type="text" id="rua_entrega" name="rua" autocomplete="street-address" required>
+                        <label for="bairro_entrega">Bairro</label>
+                        <input type="text" id="bairro_entrega" name="bairro" required>
+                        <label for="cidade_entrega">Cidade</label>
+                        <input type="text" id="cidade_entrega" name="cidade" autocomplete="address-level2" required>
+                    </form>
+                    <p class="nota_endereco">Ao confirmar, o endere&ccedil;o atualizado ser&aacute; salvo no seu cadastro.</p>
+                </section>
+                <button id="btn_finalizar" class="botao_finalizar" hidden>Confirmar pagamento simulado</button>
+                <p id="acessar" hidden><a class="link_destaque" href="./login.html">Entre para comprar</a></p>
+                <div id="resposta" class="resposta" role="status"></div>
+            </aside>
+        </div>
     </main>
+    <footer class="rodape_loja">
+        <a class="marca" href="../index.html">Tríplice da Meia-Noite</a>
+        <span>Precisa de ajuda? Acesse sua conta para acompanhar os pedidos.</span>
+        <a href="./produtos.html">Continuar explorando</a>
+    </footer>
 </body>
 </html>

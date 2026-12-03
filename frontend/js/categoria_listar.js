@@ -1,17 +1,9 @@
 const resposta = document.getElementById('resposta')
 
-const btn = document.getElementById('btn_listar')
-
-btn.form.addEventListener('submit', (e) => {
-    e.preventDefault()
-    btn.disabled = true
-
-    fetch('http://localhost:3000/categorias').then(lerResposta)
-        .then(dados => criarTabela(['Código', 'Nome', 'Descrição'],
-            dados.map(categoria => [categoria.codCategoria, categoria.nome, categoria.descricao]), resposta))
-        .catch(erro => { resposta.textContent = erro instanceof TypeError ? 'Erro ao conectar com o servidor.' : erro.message })
-        .finally(() => { btn.disabled = false })
-})
+fetch('http://localhost:3000/categorias').then(lerResposta)
+    .then(dados => criarTabela(['C\u00f3digo', 'Nome', 'Descri\u00e7\u00e3o'],
+        dados.map(categoria => [categoria.codCategoria, categoria.nome, categoria.descricao]), resposta))
+    .catch(erro => { resposta.textContent = erro instanceof TypeError ? 'Erro ao conectar com o servidor.' : erro.message })
 
 function criarTabela(colunas, linhas, destino) {
     destino.replaceChildren()

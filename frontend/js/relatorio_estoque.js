@@ -9,21 +9,19 @@ if (acessoPermitido) {
 
 const resposta = document.getElementById('resposta')
 
-const btn = document.getElementById('btn_consultar')
 let grafico
 
-btn.form.addEventListener('submit', async (e) => {
-    e.preventDefault()
-    if (!acessoPermitido) return
-    btn.disabled = true
+if (acessoPermitido) consultarRelatorio()
+
+async function consultarRelatorio() {
     try {
         const dados = await fetch('http://localhost:3000/relatorios/estoque', {
             headers: { Authorization: 'Bearer ' + token }
         }).then(res => lerResposta(res, true))
         const produtos = await fetch('http://localhost:3000/produtos').then(lerResposta)
         criarTabela(['Produto', 'Código do produto', 'Código do estoque', 'Quantidade'],
-            produtos.map(produto => [produto.nome, produto.codProduto, produto.Estoque?.codEstoque,
-                produto.Estoque?.quantidade || 0]), resposta)
+            produtos.map(produto => [produto.nome, produto.codProduto, produto.estoqueProduto?.codEstoque,
+                produto.estoqueProduto?.quantidade || 0]), resposta)
         grafico?.destroy()
         grafico = undefined
         if (dados.length && typeof Chart === 'undefined') {
@@ -37,17 +35,30 @@ btn.form.addEventListener('submit', async (e) => {
                 datasets: [{
                     label: 'Unidades em estoque',
                     data: dados.map(item => Number(item.quantidade)),
-                    backgroundColor: getComputedStyle(document.documentElement).getPropertyValue('--cor-grafico').trim()
+                    backgroundColor: 'rgba(132, 170, 142, .76)',
+                    borderColor: '#dfb969',
+                    borderWidth: 1,
+                    borderRadius: 8,
+                    maxBarThickness: 56
                 }]
             },
-            options: { scales: { y: { beginAtZero: true } } }
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: { labels: { color: '#fff0dc', usePointStyle: true, padding: 20 } },
+                    tooltip: { backgroundColor: '#211923', borderColor: '#dfb969', borderWidth: 1, titleColor: '#fff0dc', bodyColor: '#f5e9e4', padding: 12, cornerRadius: 8 }
+                },
+                scales: {
+                    x: { ticks: { color: '#ddc8d3' }, grid: { display: false }, border: { color: '#805c73' } },
+                    y: { beginAtZero: true, ticks: { color: '#ddc8d3', precision: 0 }, grid: { color: '#a77f9126' }, border: { display: false } }
+                }
+            }
         })
     } catch (erro) {
         resposta.textContent = erro instanceof TypeError ? 'Erro ao conectar com o servidor.' : erro.message
-    } finally {
-        btn.disabled = false
     }
-})
+}
 
 function criarTabela(colunas, linhas, destino) {
     destino.replaceChildren()

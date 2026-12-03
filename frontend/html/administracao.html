@@ -5,42 +5,60 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="stylesheet" href="../css/style.css">
     <script src="../js/administracao.js" defer></script>
-    <title>Painel Administrativo - Tríplice da Meia-Noite</title>
+    <title>Painel Administrativo - Tr&iacute;plice da Meia-Noite</title>
 </head>
 <body hidden>
     <header class="menu_principal">
-        <nav>
-            <a href="../index.html">Home</a>&emsp;&emsp;
-
-            <span class="titulo_menu">Produtos</span>&emsp;
-            <a href="./produto_cadastrar.html">Cadastrar</a>&emsp;
-            <a href="./produto_consultar.html">Consultar por Código</a>&emsp;
-            <a href="./produto_atualizar.html">Atualizar</a>&emsp;
-            <a href="./produto_atualizarParcial.html">Atualizar Parcialmente</a>&emsp;
-            <a href="./produto_apagar.html">Excluir</a>&emsp;
-            <br><br><hr><br>
-
-            <span class="titulo_menu">Categorias</span>&emsp;
-            <a href="./categoria_cadastrar.html">Cadastrar</a>&emsp;
-            <a href="./categoria_listar.html">Listar</a>&emsp;
-            <br><br><hr><br>
-
-            <span class="titulo_menu">Estoque</span>&emsp;
-            <a href="./estoque_cadastrar.html">Cadastrar</a>&emsp;
-            <a href="./estoque_atualizar.html">Movimentar</a>&emsp;
-            <a href="./relatorio_estoque.html">Relatório de Estoque</a>&emsp;
-            <br><br><hr><br>
-
-            <span class="titulo_menu">Vendas</span>&emsp;
-            <a href="./pedido_movimentacao.html">Movimentação de Vendas</a>&emsp;
-            <a href="./entrega_atualizar.html">Atualizar Entrega</a>&emsp;
-            <a href="./relatorio_vendas.html">Faturamento Mensal</a>&emsp;
-            <span id="promover" hidden><a href="./usuario_promover.html">Promover Administrador</a></span>
-            <br><br><hr><br>
+        <nav class="barra_loja" aria-label="Navega&ccedil;&atilde;o administrativa">
+            <a class="marca" href="../index.html"><span class="marca_selo" aria-hidden="true">&#10022;</span> Tr&iacute;plice da Meia-Noite</a>
+            <a href="../index.html">Loja</a>
+            <details class="menu_dropdown">
+                <summary>Produtos</summary>
+                <div class="menu_opcoes">
+                    <a href="./produto_cadastrar.html">Cadastrar produto</a>
+                    <a href="./produto_consultar.html">Consultar por c&oacute;digo</a>
+                    <a href="./produto_atualizar.html">Atualizar produto</a>
+                    <a href="./produto_atualizarParcial.html">Atualizar parcialmente</a>
+                    <a href="./produto_apagar.html">Excluir produto</a>
+                </div>
+            </details>
+            <details class="menu_dropdown">
+                <summary>Estoque e categorias</summary>
+                <div class="menu_opcoes">
+                    <a href="./categoria_cadastrar.html">Cadastrar categoria</a>
+                    <a href="./categoria_listar.html">Listar categorias</a>
+                    <a href="./estoque_cadastrar.html">Cadastrar estoque</a>
+                    <a href="./estoque_atualizar.html">Movimentar estoque</a>
+                    <a href="./relatorio_estoque.html">Relat&oacute;rio de estoque</a>
+                </div>
+            </details>
+            <details class="menu_dropdown">
+                <summary>Vendas</summary>
+                <div class="menu_opcoes">
+                    <a href="./pedido_movimentacao.html">Movimenta&ccedil;&atilde;o de vendas</a>
+                    <a href="./entrega_atualizar.html">Atualizar entrega</a>
+                    <a href="./relatorio_vendas.html">Faturamento mensal</a>
+                    <a id="promover" href="./usuario_promover.html" hidden>Promover administrador</a>
+                </div>
+            </details>
         </nav>
     </header>
-    <main>
+    <main class="painel_admin">
+        <p class="sobretitulo">BASTIDORES DA LOJA</p>
         <h1>Painel Administrativo</h1>
+        <section id="catalogo_fornecedor" class="painel_catalogo">
+            <div>
+                <p class="sobretitulo">IMPORTA&Ccedil;&Atilde;O EM LOTE</p>
+                <h2>Cat&aacute;logo de produtos</h2>
+                <p>Confira os itens e importe produtos, categorias e estoques de uma vez.</p>
+            </div>
+            <div class="acoes_catalogo">
+                <button id="btn_carregar_catalogo" type="button">Carregar cat&aacute;logo</button>
+                <button id="btn_importar_catalogo" type="button" disabled>Importar todos os produtos</button>
+            </div>
+            <div id="resposta_catalogo" class="resposta" role="status"></div>
+            <div id="produtos_catalogo" class="cards"></div>
+        </section>
     </main>
 </body>
 </html>

@@ -1,21 +1,12 @@
 const token = localStorage.getItem('token')
 const acessoPermitido = Boolean(token && localStorage.getItem('admin') === 'true')
 
-if (acessoPermitido) {
-    document.body.hidden = false
-} else {
-    location.replace(token ? '../index.html' : './login.html')
-}
+if (acessoPermitido) document.body.hidden = false
+else location.replace(token ? '../index.html' : './login.html')
 
 const resposta = document.getElementById('resposta')
 
-const btn = document.getElementById('btn_listar')
-
-btn.form.addEventListener('submit', (e) => {
-    e.preventDefault()
-    if (!acessoPermitido) return
-    btn.disabled = true
-
+if (acessoPermitido) {
     fetch('http://localhost:3000/pedidos', {
         headers: { Authorization: 'Bearer ' + token }
     }).then(lerResposta)
@@ -25,17 +16,14 @@ btn.form.addEventListener('submit', (e) => {
                 pedido.codPedido,
                 pedido.idUsuario,
                 new Date(pedido.data).toLocaleDateString('pt-BR'),
-                (pedido.ItemPedidos || []).map(item => item.quantidade + ' × ' + (item.Produto?.nome || item.idProduto) + ' (' + moeda(item.precoUnit) + ')').join(', '),
+                (pedido.itemPedidoPedido || []).map(item => item.quantidade + ' × ' + (item.produtoItemPedido?.nome || item.idProduto) + ' (' + moeda(item.precoUnit) + ')').join(', '),
                 moeda(pedido.valorTotal),
                 pedido.status,
-                pedido.Entrega?.codEntrega,
-                statusEntrega(pedido.Entrega?.status)
-            ]),
-            resposta
-        ))
+                pedido.entregaPedido?.codEntrega,
+                statusEntrega(pedido.entregaPedido?.status)
+            ]), resposta))
         .catch(erro => { resposta.textContent = erro instanceof TypeError ? 'Erro ao conectar com o servidor.' : erro.message })
-        .finally(() => { btn.disabled = false })
-})
+}
 
 function criarTabela(colunas, linhas, destino) {
     destino.replaceChildren()
@@ -43,7 +31,6 @@ function criarTabela(colunas, linhas, destino) {
         destino.textContent = 'Nenhum registro encontrado.'
         return
     }
-
     const caixa = document.createElement('div')
     caixa.className = 'tabela'
     const tabela = document.createElement('table')
@@ -54,7 +41,6 @@ function criarTabela(colunas, linhas, destino) {
         th.textContent = coluna
         cabecalho.append(th)
     }
-
     const corpo = tabela.createTBody()
     for (const linha of linhas) {
         const tr = corpo.insertRow()
@@ -81,7 +67,6 @@ async function lerResposta(res) {
         for (const chave of ['token', 'nomeCliente', 'admin', 'adminPrincipal']) localStorage.removeItem(chave)
         location.replace('./login.html')
     }
-
     const dados = await res.json()
     if (!res.ok) throw new Error(dados?.message || 'Erro ao processar a solicitação.')
     return dados

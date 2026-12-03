@@ -5,22 +5,38 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="stylesheet" href="../css/style.css">
     <script src="../js/produto_consultar.js" defer></script>
-    <title>Consultar Produto - Tríplice da Meia-Noite</title>
+    <title>Detalhes do Produto - Tríplice da Meia-Noite</title>
 </head>
 <body>
-    <header>
-        <nav><a href="../index.html">Home</a></nav>
+    <header id="header_admin">
+        <nav><a href="./administracao.html">Voltar ao painel</a></nav>
         <br><hr><br>
     </header>
-    <main>
-        <h1>Consultar Produto</h1>
-
-        <label for="codigo">Código do produto</label><br>
-        <input type="number" id="codigo" name="codigo" min="1" step="1" required><br><br>
-
-        <button id="btn_consultar">Consultar</button>
-
+    <header id="header_loja" class="menu_principal" hidden>
+        <nav class="barra_loja" aria-label="Navegação da loja">
+            <a class="marca" href="../index.html"><span class="marca_selo" aria-hidden="true">&#10022;</span> Tríplice da Meia-Noite</a>
+            <a href="./produtos.html">Catálogo</a>
+            <a class="icone_link" href="./carrinho.html" aria-label="Carrinho de compras" title="Carrinho de compras">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h2l2.2 11.1a2 2 0 0 0 2 1.6h8.6a2 2 0 0 0 1.9-1.4L22 8H6"/><circle cx="10" cy="20" r="1"/><circle cx="18" cy="20" r="1"/></svg>
+                <span class="sr-only">Carrinho</span>
+            </a>
+        </nav>
+    </header>
+    <main class="pagina_produto">
+        <p class="sobretitulo">DA NOSSA LOJA PARA O SEU RITUAL</p>
+        <h1>Descubra os detalhes</h1>
+        <div id="busca_codigo" class="busca_codigo">
+            <label for="codigo">Código do produto</label>
+            <input type="number" id="codigo" name="codigo" min="1" step="1" required>
+            <button id="btn_consultar">Consultar</button>
+        </div>
         <div id="resposta" class="resposta" role="status"></div>
+        <a class="voltar_catalogo" href="./produtos.html" hidden>Voltar ao catálogo</a>
     </main>
+    <footer class="rodape_loja" hidden>
+        <a class="marca" href="../index.html">Tríplice da Meia-Noite</a>
+        <span>Objetos escolhidos para acompanhar seus momentos.</span>
+        <a href="./carrinho.html">Ver carrinho</a>
+    </footer>
 </body>
 </html>

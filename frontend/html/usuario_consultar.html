@@ -5,25 +5,19 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="stylesheet" href="../css/style.css">
     <script src="../js/usuario_consultar.js" defer></script>
-    <title>Meu Perfil - Tríplice da Meia-Noite</title>
+    <title>Minha Conta - Tr&iacute;plice da Meia-Noite</title>
 </head>
 <body hidden>
-    <header>
-        <nav><a href="../index.html">Home</a></nav>
-        <br><hr><br>
-    </header>
+    <header><nav class="barra_loja"><a class="marca" href="../index.html"><span class="marca_selo" aria-hidden="true">&#10022;</span> Tr&iacute;plice da Meia-Noite</a><a href="../index.html">Continuar comprando</a></nav></header>
     <main>
-        <h1>Meu Perfil</h1>
-        <nav>
-            <a href="usuario_atualizar.html">Atualizar cadastro</a>&emsp;
-            <a href="usuario_atualizarParcial.html">Atualizar alguns dados</a>&emsp;
-            <a href="pedido_listar.html">Meus pedidos</a>
+        <p class="sobretitulo">SEU ESPA&Ccedil;O</p>
+        <h1>Minha conta</h1>
+        <div id="resposta" class="resposta" role="status">Carregando seus dados...</div>
+        <nav class="atalhos_conta" aria-label="A&ccedil;&otilde;es da conta">
+            <a class="card_link" href="./usuario_atualizar.html"><strong>Atualizar cadastro</strong><span>Revise seus dados e endere&ccedil;o.</span></a>
+            <a class="card_link" href="./usuario_atualizarParcial.html"><strong>Atualizar alguns dados</strong><span>Altere somente os campos desejados.</span></a>
+            <a class="card_link" href="./pedido_listar.html"><strong>Meus pedidos</strong><span>Acompanhe compras e entregas.</span></a>
         </nav>
-        <form><br>
-            <button id="btn_consultar">Consultar</button>
-        </form>
-        <br>
-        <div id="resposta" class="resposta" role="status"></div>
     </main>
 </body>
 </html>

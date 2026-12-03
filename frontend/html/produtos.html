@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="../css/style.css">
+    <script src="../js/produtos.js" defer></script>
+    <title>Produtos - Tr&iacute;plice da Meia-Noite</title>
+</head>
+<body>
+    <header class="menu_principal">
+        <nav class="barra_loja" aria-label="Navega&ccedil;&atilde;o da loja">
+            <a class="marca" href="../index.html"><span class="marca_selo" aria-hidden="true">&#10022;</span> Tr&iacute;plice da Meia-Noite</a>
+            <a href="../index.html">In&iacute;cio</a>
+            <a class="icone_link" href="./carrinho.html" aria-label="Carrinho de compras" title="Carrinho de compras">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h2l2.2 11.1a2 2 0 0 0 2 1.6h8.6a2 2 0 0 0 1.9-1.4L22 8H6"/><circle cx="10" cy="20" r="1"/><circle cx="18" cy="20" r="1"/></svg>
+                <span class="sr-only">Carrinho</span>
+            </a>
+        </nav>
+    </header>
+    <main class="pagina_catalogo">
+        <p class="sobretitulo">ESCOLHIDOS A DEDO</p>
+        <h1>Todos os produtos</h1>
+        <p>Explore o cat&aacute;logo ou filtre pela categoria que procura.</p>
+        <form class="filtros_loja">
+            <label class="sr-only" for="nome">Buscar produtos</label>
+            <input type="search" id="nome" name="nome" placeholder="Buscar um produto...">
+            <label class="sr-only" for="categoria">Filtrar por categoria</label>
+            <select id="categoria" name="categoria"><option value="">Todas as categorias</option></select>
+            <button class="botao_icone" type="submit" aria-label="Buscar produtos" title="Buscar produtos">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 5 5"/></svg>
+            </button>
+        </form>
+        <div id="produtos" class="cards produtos_loja"></div>
+        <div id="resposta" class="resposta" role="status"></div>
+    </main>
+    <footer class="rodape_loja">
+        <a class="marca" href="../index.html">Tríplice da Meia-Noite</a>
+        <span>Peças escolhidas para acompanhar os seus momentos.</span>
+        <a href="./carrinho.html">Ver carrinho</a>
+        <a href="./login.html">Conta e pedidos</a>
+    </footer>
+</body>
+</html>
