@@ -8,7 +8,7 @@ const Pedido = db.define('Pedido', {
         autoIncrement: true
     },
     idUsuario: {
-        type: DataTypes.INTEGER.UNSIGNED,
+        type: DataTypes.INTEGER,
         allowNull: false,
         references: {
             model: 'Usuario',
